@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencias (si en algún momento usas npm)
+node_modules/
+
+# Entornos
+.env
+.env.*
+
+# Editores/IDE
+.vscode/
+.idea/

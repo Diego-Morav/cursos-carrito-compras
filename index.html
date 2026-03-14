@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plataforma de Cursos</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="contenedor topbar__interior">
+      <a class="marca" href="#">
+        <span class="marca__punto"></span>
+        <span class="marca__nombre">Cursos</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav__enlace" href="#cursos">Cursos</a>
+
+        <button class="nav__boton" id="btnAbrirCarrito" type="button">
+          Carrito <span class="insignia" id="contadorCarrito">0</span>
+        </button>
+
+        <button class="nav__boton is-hidden" id="btnCerrarSesion" type="button">
+          Cerrar sesión
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="acceso contenedor" id="vistaAcceso">
+      <div class="tarjeta-acceso">
+        <div class="pestanas" role="tablist" aria-label="Acceso">
+          <button class="pestana is-activa" id="tabIniciar" type="button" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button class="pestana" id="tabRegistrar" type="button" role="tab" aria-selected="false">Registrarse</button>
+        </div>
+
+        <form id="formIniciar" class="formulario" novalidate>
+          <div class="campo">
+            <label for="correoIniciar">Email</label>
+            <input id="correoIniciar" type="email" autocomplete="email" />
+            <small class="error" id="errorCorreoIniciar"></small>
+          </div>
+
+          <div class="campo">
+            <label for="claveIniciar">Contraseña</label>
+            <input id="claveIniciar" type="password" autocomplete="current-password" />
+            <small class="error" id="errorClaveIniciar"></small>
+          </div>
+
+          <button class="btn btn--primario" type="submit">Entrar</button>
+        </form>
+
+        <form id="formRegistrar" class="formulario is-hidden" novalidate>
+          <div class="campo">
+            <label for="correoRegistrar">Email</label>
+            <input id="correoRegistrar" type="email" autocomplete="email" />
+            <small class="error" id="errorCorreoRegistrar"></small>
+          </div>
+
+          <div class="campo">
+            <label for="claveRegistrar">Contraseña</label>
+            <input id="claveRegistrar" type="password" autocomplete="new-password" />
+            <small class="error" id="errorClaveRegistrar"></small>
+          </div>
+
+          <div class="campo">
+            <label for="claveRegistrar2">Confirmar contraseña</label>
+            <input id="claveRegistrar2" type="password" autocomplete="new-password" />
+            <small class="error" id="errorClaveRegistrar2"></small>
+          </div>
+
+          <button class="btn btn--primario" type="submit">Crear cuenta</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="vistaPlataforma" class="is-hidden">
+      <section class="hero">
+        <div class="hero__fondo" id="heroFondo" aria-hidden="true"></div>
+
+        <div class="contenedor hero__interior">
+          <div class="hero__copia">
+            <h1 class="titulo">Compra cursos</h1>
+
+            <div class="busqueda">
+              <input id="entradaBusqueda" type="search" placeholder="Buscar cursos..." />
+              <button id="btnLimpiarBusqueda" class="btn btn--fantasma" type="button">Limpiar</button>
+            </div>
+
+            <div class="imagenes-hero">
+              <button class="miniatura is-activa" type="button" data-hero="img/hero-1.jpg"></button>
+              <button class="miniatura" type="button" data-hero="img/hero-2.jpg" aria-label="Cambiar imagen hero 2"></button>
+              <button class="miniatura" type="button" data-hero="img/hero-3.jpg" aria-label="Cambiar imagen hero 3"></button>
+            </div>
+          </div>
+
+          <div class="hero__panel">
+            <div class="dato">
+              <div class="dato__numero" id="datoCursos">0</div>
+              <div class="dato__texto">Cursos</div>
+            </div>
+            <div class="dato">
+              <div class="dato__numero" id="datoCarrito">0</div>
+              <div class="dato__texto">En carrito</div>
+            </div>
+            <div class="dato">
+              <div class="dato__numero" id="datoUsuario">—</div>
+              <div class="dato__texto">Usuario</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contenedor seccion" id="cursos">
+        <div class="cabecera-seccion">
+          <h2 class="h2">Cursos</h2>
+          <p class="meta" id="metaResultados">Explora y agrega al carrito.</p>
+        </div>
+
+        <div class="rejilla" id="rejillaCursos"></div>
+      </section>
+    </section>
+
+    <aside class="cajon is-hidden" id="cajonCarrito" aria-label="Carrito">
+      <div class="cajon__fondo" id="fondoCarrito" aria-hidden="true"></div>
+
+      <div class="cajon__panel" role="dialog" aria-modal="true">
+        <div class="cajon__cabecera">
+          <div>
+            <h3 class="h2">Carrito</h3>
+            <p class="meta" id="metaCarrito">0 items</p>
+          </div>
+          <button class="btn-icono" id="btnCerrarCarrito" type="button" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="cajon__cuerpo">
+          <div id="carritoVacio" class="vacio">
+            <p class="vacio__titulo">Carrito vacío</p>
+            <p class="meta">Agrega un curso para verlo aquí.</p>
+          </div>
+
+          <div class="lista-carrito" id="listaCarrito"></div>
+        </div>
+
+        <div class="cajon__pie">
+          <div class="total">
+            <span class="meta">Total</span>
+            <strong id="totalCarrito">$0</strong>
+          </div>
+
+          <div class="acciones">
+            <button class="btn btn--fantasma" id="btnVaciarCarrito" type="button">Vaciar</button>
+            <button class="btn btn--primario btn--primario-inline" id="btnFinalizar" type="button">Finalizar</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
